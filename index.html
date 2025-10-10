@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EXIF Remover by SWC</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="backdrop"></div>
+  <main class="app">
+    <header class="topbar">
+      <h1><span class="brand">EXIF Remover</span> by SWC</h1>
+      <p class="tagline">Clean image metadata before you share</p>
+    </header>
+
+    <section class="panel">
+      <div class="uploader" id="dropzone">
+        <input id="fileInput" type="file" accept="image/jpeg,image/png" multiple>
+        <div class="uploader_inner">
+          <div class="orbit"></div>
+          <p class="hint">Drop images here or click to select</p>
+          <p class="subhint">JPEG and PNG supported</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="cleanAll" disabled>Clean all</button>
+        <button id="downloadAll" disabled>Download all</button>
+        <label class="toggle">
+          <input type="checkbox" id="autoDownload">
+          <span>Auto download after clean</span>
+        </label>
+      </div>
+
+      <div id="gallery" class="gallery"></div>
+    </section>
+
+    <footer class="footer">
+      <p>All processing happens in your browser. No uploads. Privacy friendly.</p>
+      <p>Tip: cleaning metadata often reduces file size</p>
+    </footer>
+  </main>
+
+  <template id="cardTemplate">
+    <div class="card">
+      <div class="preview_wrap">
+        <img class="preview" alt="preview">
+      </div>
+      <div class="meta">
+        <div class="row">
+          <span class="label">Name</span>
+          <span class="value filename"></span>
+        </div>
+        <div class="row">
+          <span class="label">Original size</span>
+          <span class="value originalSize"></span>
+        </div>
+        <div class="row">
+          <span class="label">Clean size</span>
+          <span class="value cleanSize">not cleaned</span>
+        </div>
+        <div class="row">
+          <span class="label">GPS or camera data</span>
+          <span class="value exifFound">checking</span>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="cleanBtn">Clean</button>
+        <button class="downloadBtn" disabled>Download</button>
+      </div>
+      <div class="sparkle"></div>
+    </div>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
