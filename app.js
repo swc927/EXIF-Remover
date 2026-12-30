@@ -79,13 +79,17 @@ function createCard(file){
   cleanBtn.addEventListener('click', async () => {
     cleanBtn.disabled = true;
     node.classList.add('working');
-    const blob = await new Promise(res => {
-      if(imgEl.complete){
-        imageToCleanBlob(imgEl, file.type || 'image/jpeg').then(res);
-      }else{
-        imgEl.onload = () => imageToCleanBlob(imgEl, file.type || 'image/jpeg').then(res);
-      }
-    });
+    let blob;
+    try {
+      await imgEl.decode();
+      blob = await imageToCleanBlob(imgEl, file.type || 'image/jpeg');
+      if (!blob) throw new Error('Encoding failed');
+    } catch {
+      cleanEl.textContent = 'Could not clean this image. Try a JPEG or PNG.';
+      cleanBtn.disabled = false;
+      node.classList.remove('working');
+      return;
+    }
     item.cleanedBlob = blob;
     cleanEl.textContent = humanSize(blob.size);
     dlBtn.disabled = false;
